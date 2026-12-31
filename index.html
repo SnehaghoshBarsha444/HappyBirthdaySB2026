@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday.js</title>
+<meta name="claude:search" content="A coding-themed happy birthday card. Press Run to light the candles on a cake and print a birthday wish in a code editor, with confetti. A developer or programmer greeting card.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#dfe7ff;--ed:#1e1b4b;--ink:#eef0ff;--k:#ff8fc7;--s:#ffd66b;--f:#7ee7d1;--m:#a5a8d8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d0b26}}
+*{box-sizing:border-box}
+body{margin:0;min-height:90vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}
+main{width:100%;max-width:440px;background:var(--ed);border-radius:14px;padding:20px}
+pre{margin:0;white-space:pre-wrap}
+b{color:var(--k);font-weight:400}i{color:var(--s);font-style:normal}em{color:var(--f);font-style:normal}
+.cake{display:block;width:180px;margin:14px auto}
+.flame{opacity:0;fill:var(--s);transform-origin:center;transform-box:fill-box}
+.on .flame{opacity:1;animation:fl .5s infinite alternate}
+@keyframes fl{to{transform:scale(.8,1.15)}}
+button{width:100%;padding:12px;border:0;border-radius:8px;background:var(--f);color:#1e1b4b;font:700 16px ui-monospace,Menlo,monospace;cursor:pointer}
+button:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+#out{min-height:8em;margin-top:14px;color:var(--f)}
+.c{position:fixed;top:-12px;width:8px;height:12px;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.on .flame{animation:none}.c{display:none}}
+</style>
+</head>
+<body>
+<main>
+<pre><b>const</b> friend = <i id="nm">"You"</i>;
+<b>let</b> age = previousAge + <i>1</i>;
+
+<b>function</b> <em>celebrate</em>() {
+  lightCandles();
+  <b>return</b> <i>`Happy Birthday!`</i>;
+}</pre>
+<svg class="cake" viewBox="0 0 180 130" role="img" aria-label="Birthday cake with three candles">
+<g fill="#eef0ff"><rect x="57" y="30" width="6" height="30"/><rect x="87" y="30" width="6" height="30"/><rect x="117" y="30" width="6" height="30"/></g>
+<g class="flame"><ellipse cx="60" cy="20" rx="5" ry="9"/></g><g class="flame"><ellipse cx="90" cy="20" rx="5" ry="9"/></g><g class="flame"><ellipse cx="120" cy="20" rx="5" ry="9"/></g>
+<rect x="30" y="58" width="120" height="34" rx="8" fill="#ff8fc7"/>
+<rect x="15" y="90" width="150" height="36" rx="8" fill="#8b7cf6"/>
+<path d="M30 68q10 14 20 0t20 0t20 0t20 0t20 0t20 0v-4q0-6-8-6H38q-8 0-8 6z" fill="#eef0ff"/>
+</svg>
+<button id="run">Run celebrate()</button>
+<pre id="out" aria-live="polite"></pre>
+</main>
+<script>
+var name='';
+try{name=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').slice(0,30)}catch(e){}
+if(name)document.getElementById('nm').textContent='"'+name+'"';
+var btn=document.getElementById('run'),out=document.getElementById('out'),t;
+btn.onclick=function(){
+  clearInterval(t);document.body.classList.add('on');
+  var msg='> Happy Birthday, '+(name||'friend')+'! 🎂\n> May your dreams compile,\n> your bugs be tiny,\n> and your joy run in an\n> infinite loop. 🎉',n=0,chars=Array.from(msg);
+  out.textContent='';
+  t=setInterval(function(){out.textContent+=chars[n++];if(n>=chars.length)clearInterval(t)},30);
+  for(var i=0;i<60;i++){var c=document.createElement('span');c.className='c';c.style.left=Math.random()*100+'vw';c.style.background=['#ff8fc7','#ffd66b','#7ee7d1','#8b7cf6'][i%4];c.style.animationDelay=Math.random()+'s';document.body.appendChild(c);setTimeout(function(e){e.remove()},4200,c)}
+  btn.textContent='Run again';
+};
+</script>
+</body>
+</html>
